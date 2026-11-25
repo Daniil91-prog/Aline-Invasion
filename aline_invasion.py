@@ -51,10 +51,24 @@ class AlineInvasion:
             if bullet.rect.bottom <= 0:
                 self.bullets.remove(bullet)
 
+        self._check_bullet_alien_collisions()
+
+    def _check_bullet_alien_collisions(self):
+        """Обраблтка коллизий снарядов с пришельцами."""
+        # Удаление снарядов и пришельцев, участвующих в коллизиях.
+        collisions = pygame.sprite.groupcollide(self.bullets, self.aliens, True, True)
+
+        if not self.aliens:
+            # Уничтожение существующих снарядов и создание нового флота.
+            self.aliens.empty()
+            self._create_fleet()
+
     def _update_aliens(self):
         """Проверяет, достиг ли флот края экрана, с последующим обновлением позиций"""
         self._check_fleet_edges()
         self.aliens.update()
+
+
 
 
 
