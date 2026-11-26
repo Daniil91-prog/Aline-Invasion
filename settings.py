@@ -12,6 +12,7 @@ class Settings():
 
         # Насиройки кррабля
         self.ship_speed = 1.5
+        self.ship_limit = 3
 
         # Параметры снаряда
         self.bullet_speed = 1
