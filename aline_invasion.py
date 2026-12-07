@@ -7,6 +7,7 @@ from pygame import event
 import alien
 from settings import Settings
 from game_stats import GameStats
+from scoreboard import Scoreboard
 from button import Button
 from ship import Ship
 from bullet import Bullet
@@ -27,8 +28,10 @@ class AlineInvasion:
         # self.settings.screen_height = self.screen.get_rect().height
         pygame.display.set_caption("Aline Invasion")
 
-        # Создание экземпляра для хранения игровой статистики.
+        # Создание экземпляра для хранения игровой статистики
+        # и панели результатов
         self.stats = GameStats(self)
+        self.sb  = Scoreboard(self)
 
 
         self.ship = Ship(self)
@@ -71,9 +74,10 @@ class AlineInvasion:
         collisions = pygame.sprite.groupcollide(self.bullets, self.aliens, True, True)
 
         if not self.aliens:
-            # Уничтожение существующих снарядов и создание нового флота.
+            # Уничтожение снарядов, повышение скорости и создание нового флота.
             self.aliens.empty()
             self._create_fleet()
+            self.settings.increase_speed()
 
     def _update_aliens(self):
         """Проверяет, достиг ли флот края экрана, с последующим обновлением позиций"""
@@ -137,6 +141,8 @@ class AlineInvasion:
         """Запускает новую игру при нажатии кнопки Play."""
         button_chicked = self.play_button.rect.collidepoint(mouse_pos)
         if button_chicked and not self.stats.game_active:
+            # Сброс игровых настроек.
+            self.settings.initialize_dynamic_settings()
             # Сброс игровой статистики.
             self.stats.reset_stats()
             self.stats.game_active = True
@@ -225,6 +231,9 @@ class AlineInvasion:
         for bullet in self.bullets.sprites():
             bullet.draw_bullet()
         self.aliens.draw(self.screen)
+
+        # Вывод информации о счете.
+        self.sb.show_score()
 
         # Кнопка Play отображается в том случае, если игра неактивна.
         if not self.stats.game_active:
