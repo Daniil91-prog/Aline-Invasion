@@ -85,6 +85,10 @@ class AlineInvasion:
             self._create_fleet()
             self.settings.increase_speed()
 
+            # Увелечения уровня.
+            self.stats.level += 1
+            self.sb.prep_level()
+
     def _update_aliens(self):
         """Проверяет, достиг ли флот края экрана, с последующим обновлением позиций"""
         self._check_fleet_edges()
@@ -100,8 +104,9 @@ class AlineInvasion:
     def _ship_hit(self):
         """Обрабатывает столкновение корабля с пришельцем."""
         if self.stats.ships_left > 0:
-            # Уменьшение ships_left.
+            # Уменьшение ships_left и обновлении панели счета
             self.stats.ships_left -= 1
+            self.sb.prep_ships()
 
             # Очистка списков пришельцев и снарядов.
             self.aliens.empty()
@@ -153,6 +158,8 @@ class AlineInvasion:
             self.stats.reset_stats()
             self.stats.game_active = True
             self.sb.prep_score()
+            self.sb.prep_level()
+            self.sb.prep_ships()
 
             # Очистка списков пришельцев и снарядов.
             self.aliens.empty()
